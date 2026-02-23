@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS Dashboard</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .admin-title {
+            margin: 0;
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .logout-btn {
+            background: #fee2e2;
+            color: #ef4444;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #fecaca;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 480px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+    <script>
+        // Proteksi halaman Admin
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html?to=admin.html';
+        }
+    </script>
+</head>
+<body>
+    <div class="container" style="max-width: 600px;">
+        <div class="card" style="text-align: left;">
+            <div class="admin-header">
+                <h2 class="admin-title">⚙️ CMS Dashboard</h2>
+                <button onclick="logout()" class="logout-btn">Keluar</button>
+            </div>
+            
+            <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
+                Edit data profil Anda secara real-time.
+            </p>
+            
+            <div class="grid-container">
+                <div class="form-group full-width">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="in-name" placeholder="Contoh: Moch Aldo Yufan">
+                </div>
+                <div class="form-group full-width">
+                    <label>Hobby</label>
+                    <input type="text" id="in-hobby" placeholder="Contoh: Coding, Gaming">
+                </div>
+                
+                <div class="full-width" style="margin-bottom: 10px;">
+                    <label style="color: var(--primary); font-size: 14px;">🎓 Riwayat Pendidikan & Status Saat Ini</label>
+                    <p style="font-size: 11px; color: var(--text-sub); margin: 0 0 10px;">Pilih tombol bulat di samping sekolah yang sedang Anda jalani sekarang.</p>
+                </div>
+
+                <div class="form-group full-width" style="display: flex; gap: 10px; align-items: flex-end; background: #f8fafc; padding: 10px; border-radius: 12px;">
+                    <div style="flex: 1;">
+                        <label>Sekolah Dasar (SD)</label>
+                        <input type="text" id="in-sd">
+                    </div>
+                    <div style="padding-bottom: 12px; text-align: center;">
+                        <label style="font-size: 9px;">AKTIF</label>
+                        <input type="radio" name="current_edu" value="sd" id="rad-sd" style="width: 20px; height: 20px; cursor: pointer;">
+                    </div>
+                </div>
+
+                <div class="form-group full-width" style="display: flex; gap: 10px; align-items: flex-end; background: #f8fafc; padding: 10px; border-radius: 12px;">
+                    <div style="flex: 1;">
+                        <label>Sekolah Menengah Pertama (SMP)</label>
+                        <input type="text" id="in-smp">
+                    </div>
+                    <div style="padding-bottom: 12px; text-align: center;">
+                        <label style="font-size: 9px;">AKTIF</label>
+                        <input type="radio" name="current_edu" value="smp" id="rad-smp" style="width: 20px; height: 20px; cursor: pointer;">
+                    </div>
+                </div>
+
+                <div class="form-group full-width" style="display: flex; gap: 10px; align-items: flex-end; background: #f8fafc; padding: 10px; border-radius: 12px;">
+                    <div style="flex: 1;">
+                        <label>Sekolah Menengah Kejuruan (SMK)</label>
+                        <input type="text" id="in-smk">
+                    </div>
+                    <div style="padding-bottom: 12px; text-align: center;">
+                        <label style="font-size: 9px;">AKTIF</label>
+                        <input type="radio" name="current_edu" value="smk" id="rad-smk" style="width: 20px; height: 20px; cursor: pointer;">
+                    </div>
+                </div>
+
+                <div class="form-group full-width" style="display: flex; gap: 10px; align-items: flex-end; background: #f8fafc; padding: 10px; border-radius: 12px;">
+                    <div style="flex: 1;">
+                        <label>Perguruan Tinggi (Kuliah)</label>
+                        <input type="text" id="in-kuliah">
+                    </div>
+                    <div style="padding-bottom: 12px; text-align: center;">
+                        <label style="font-size: 9px;">AKTIF</label>
+                        <input type="radio" name="current_edu" value="kuliah" id="rad-kuliah" style="width: 20px; height: 20px; cursor: pointer;">
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <button class="btn btn-primary" onclick="handleSave()">💾 Simpan & Publikasikan</button>
+                <a href="index.html" style="display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #64748b; font-size: 13px;">Batal & Kembali ke Profil</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        function logout() {
+            sessionStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+        
+        function handleSave() {
+            // Cari radio button yang dicentang
+            const selectedRadio = document.querySelector('input[name="current_edu"]:checked');
+            
+            const updated = {
+                name: document.getElementById('in-name').value,
+                hobby: document.getElementById('in-hobby').value,
+                sd: document.getElementById('in-sd').value,
+                smp: document.getElementById('in-smp').value,
+                smk: document.getElementById('in-smk').value,
+                kuliah: document.getElementById('in-kuliah').value,
+                currentLevel: selectedRadio ? selectedRadio.value : 'smk'
+            };
+            saveProfileData(updated);
+            alert('✅ Data berhasil diperbarui!');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

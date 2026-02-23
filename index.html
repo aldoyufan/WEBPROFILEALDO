@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <script>
+        // Proteksi halaman Utama
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Logout Button -->
+            <button onclick="logout()" style="position: absolute; top: 20px; left: 20px; background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 11px; font-weight: 700; letter-spacing: 1px;">🚪 LOGOUT</button>
+            
+            <!-- Avatar with glow effect -->
+            <div class="avatar" id="view-initial">A</div>
+            
+            <!-- Dynamic Content -->
+            <h1 id="view-name">Loading...</h1>
+            <p id="view-hobby" class="hobby-container">Loading...</p>
+
+            <div class="edu-list">
+                <div class="edu-item" id="item-sd">
+                    <span class="label">Sekolah Dasar</span>
+                    <p class="school-name" id="view-sd">-</p>
+                </div>
+                <div class="edu-item" id="item-smp">
+                    <span class="label">SMP</span>
+                    <p class="school-name" id="view-smp">-</p>
+                </div>
+                <div class="edu-item" id="item-smk">
+                    <span class="label">SMK</span>
+                    <p class="school-name" id="view-smk">-</p>
+                </div>
+                <div class="edu-item" id="item-kuliah">
+                    <span class="label">Perguruan Tinggi</span>
+                    <p class="school-name" id="view-kuliah">-</p>
+                </div>
+            </div>
+
+            <!-- Admin Link with Re-login Force -->
+            <button onclick="goToAdmin()" class="nav-link" style="border: none; cursor: pointer; width: auto; justify-content: center; margin: 25px auto 0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                Admin Panel (CMS)
+            </button>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+    <script>
+        function logout() {
+            sessionStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+
+        function goToAdmin() {
+            // Kita hapus session dulu agar user dipaksa login lagi khusus ke CMS
+            sessionStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html?to=admin.html';
+        }
+    </script>
+</body>
+</html>
